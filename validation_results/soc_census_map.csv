@@ -1,0 +1,151 @@
+soc,census,title
+13-1022,520,"Wholesale and Retail Buyers, Except Farm Products"
+13-1023,530,"Purchasing Agents, Except Wholesale, Retail, and Farm Products"
+13-1041,565,Compliance Officers
+13-1051,600,Cost Estimators
+13-1071,630,Human Resources Specialists
+13-1075,630,Labor Relations Specialists
+13-1081,700,Logisticians
+13-2011,800,Accountants and Auditors
+15-1231,1050,Computer Network Support Specialists
+15-1232,1050,Computer User Support Specialists
+15-1242,1065,Database Administrators
+15-1244,1105,Network and Computer Systems Administrators
+15-1251,1010,Computer Programmers
+15-1252,1021,Software Developers
+15-1253,1022,Software Quality Assurance Analysts and Testers
+15-2051,1240,Business Intelligence Analysts
+17-2041,1350,Chemical Engineers
+17-2061,1400,Computer Hardware Engineers
+17-2071,1410,Electrical Engineers
+17-2072,1410,"Electronics Engineers, Except Computer"
+17-2081,1420,Environmental Engineers
+17-2111,1430,"Health and Safety Engineers, Except Mining Safety Engineers and Inspectors"
+17-2112,1430,Industrial Engineers
+17-2131,1450,Materials Engineers
+17-2141,1460,Mechanical Engineers
+17-2199,1530,"Energy Engineers, Except Wind and Solar"
+17-3012,1545,Electrical and Electronics Drafters
+17-3013,1545,Mechanical Drafters
+17-3021,1555,Aerospace Engineering and Operations Technologists and Technicians
+17-3023,1551,Electrical and Electronic Engineering Technologists and Technicians
+17-3024,1555,Electro-Mechanical and Mechatronics Technologists and Technicians
+17-3025,1555,Environmental Engineering Technologists and Technicians
+17-3026,1555,Industrial Engineering Technologists and Technicians
+17-3027,1555,Mechanical Engineering Technologists and Technicians
+17-3029,1555,Non-Destructive Testing Specialists
+19-2031,1720,Chemists
+19-2032,1720,Materials Scientists
+19-4031,1920,Chemical Technicians
+19-4042,1935,"Environmental Science and Protection Technicians, Including Health"
+19-4099,1970,Quality Control Analysts
+43-5032,5522,"Dispatchers, Except Police, Fire, and Ambulance"
+43-5061,5600,"Production, Planning, and Expediting Clerks"
+43-5071,5610,"Shipping, Receiving, and Inventory Clerks"
+43-5111,5630,"Weighers, Measurers, Checkers, and Samplers, Recordkeeping"
+47-2111,6355,Electricians
+47-2152,6442,"Plumbers, Pipefitters, and Steamfitters"
+49-1011,7000,"First-Line Supervisors of Mechanics, Installers, and Repairers"
+49-2092,7040,"Electric Motor, Power Tool, and Related Repairers"
+49-2094,7100,"Electrical and Electronics Repairers, Commercial and Industrial Equipment"
+49-9012,7300,"Control and Valve Installers and Repairers, Except Mechanical Door"
+49-9021,7315,"Heating, Air Conditioning, and Refrigeration Mechanics and Installers"
+49-9041,7330,Industrial Machinery Mechanics
+49-9043,7350,"Maintenance Workers, Machinery"
+49-9044,7360,Millwrights
+49-9045,7330,"Refractory Materials Repairers, Except Brickmasons"
+49-9051,7410,Electrical Power-Line Installers and Repairers
+49-9071,7340,"Maintenance and Repair Workers, General"
+49-9081,7440,Wind Turbine Service Technicians
+51-1011,7700,First-Line Supervisors of Production and Operating Workers
+51-2011,7710,"Aircraft Structure, Surfaces, Rigging, and Systems Assemblers"
+51-2021,7720,"Coil Winders, Tapers, and Finishers"
+51-2022,7720,Electrical and Electronic Equipment Assemblers
+51-2023,7720,Electromechanical Equipment Assemblers
+51-2031,7730,Engine and Other Machine Assemblers
+51-2041,7740,Structural Metal Fabricators and Fitters
+51-2051,7750,Fiberglass Laminators and Fabricators
+51-2061,7750,Timing Device Assemblers and Adjusters
+51-2092,7750,Team Assemblers
+51-4021,7925,"Extruding and Drawing Machine Setters, Operators, and Tenders, Metal and Plastic"
+51-4022,7925,"Forging Machine Setters, Operators, and Tenders, Metal and Plastic"
+51-4023,7925,"Rolling Machine Setters, Operators, and Tenders, Metal and Plastic"
+51-4031,7950,"Cutting, Punching, and Press Machine Setters, Operators, and Tenders, Metal and Plastic"
+51-4032,8025,"Drilling and Boring Machine Tool Setters, Operators, and Tenders, Metal and Plastic"
+51-4033,8000,"Grinding, Lapping, Polishing, and Buffing Machine Tool Setters, Operators, and Tenders, Metal and Plastic"
+51-4034,8025,"Lathe and Turning Machine Tool Setters, Operators, and Tenders, Metal and Plastic"
+51-4035,8025,"Milling and Planing Machine Setters, Operators, and Tenders, Metal and Plastic"
+51-4041,8030,Machinists
+51-4051,8040,Metal-Refining Furnace Operators and Tenders
+51-4052,8040,"Pourers and Casters, Metal"
+51-4061,8060,"Model Makers, Metal and Plastic"
+51-4062,8060,"Patternmakers, Metal and Plastic"
+51-4071,8100,Foundry Mold and Coremakers
+51-4072,8100,"Molding, Coremaking, and Casting Machine Setters, Operators, and Tenders, Metal and Plastic"
+51-4081,8225,"Multiple Machine Tool Setters, Operators, and Tenders, Metal and Plastic"
+51-4111,8130,Tool and Die Makers
+51-4121,8140,"Welders, Cutters, Solderers, and Brazers"
+51-4122,8140,"Welding, Soldering, and Brazing Machine Setters, Operators, and Tenders"
+51-4191,8225,"Heat Treating Equipment Setters, Operators, and Tenders, Metal and Plastic"
+51-4192,8225,"Layout Workers, Metal and Plastic"
+51-4193,8225,"Plating Machine Setters, Operators, and Tenders, Metal and Plastic"
+51-4194,8225,"Tool Grinders, Filers, and Sharpeners"
+51-5111,8250,Prepress Technicians and Workers
+51-5112,8255,Printing Press Operators
+51-5113,8256,Print Binding and Finishing Workers
+51-6031,8320,Sewing Machine Operators
+51-6042,8335,Shoe Machine Operators and Tenders
+51-6052,8350,"Tailors, Dressmakers, and Custom Sewers"
+51-6061,8365,Textile Bleaching and Dyeing Machine Operators and Tenders
+51-6062,8365,"Textile Cutting Machine Setters, Operators, and Tenders"
+51-6063,8365,"Textile Knitting and Weaving Machine Setters, Operators, and Tenders"
+51-6064,8365,"Textile Winding, Twisting, and Drawing Out Machine Setters, Operators, and Tenders"
+51-6091,8465,"Extruding and Forming Machine Setters, Operators, and Tenders, Synthetic and Glass Fibers"
+51-6093,8450,Upholsterers
+51-7011,8500,Cabinetmakers and Bench Carpenters
+51-7021,8510,Furniture Finishers
+51-7041,8530,"Sawing Machine Setters, Operators, and Tenders, Wood"
+51-7042,8540,"Woodworking Machine Setters, Operators, and Tenders, Except Sawing"
+51-8013,8600,Power Plant Operators
+51-8021,8610,Stationary Engineers and Boiler Operators
+51-8031,8620,Water and Wastewater Treatment Plant and System Operators
+51-8091,8630,Chemical Plant and System Operators
+51-8092,8630,Gas Plant Operators
+51-8093,8630,"Petroleum Pump System Operators, Refinery Operators, and Gaugers"
+51-9011,8640,Chemical Equipment Operators and Tenders
+51-9012,8640,"Separating, Filtering, Clarifying, Precipitating, and Still Machine Setters, Operators, and Tenders"
+51-9021,8650,"Crushing, Grinding, and Polishing Machine Setters, Operators, and Tenders"
+51-9022,8650,"Grinding and Polishing Workers, Hand"
+51-9023,8650,"Mixing and Blending Machine Setters, Operators, and Tenders"
+51-9031,8710,"Cutters and Trimmers, Hand"
+51-9032,8710,"Cutting and Slicing Machine Setters, Operators, and Tenders"
+51-9041,8720,"Extruding, Forming, Pressing, and Compacting Machine Setters, Operators, and Tenders"
+51-9051,8730,"Furnace, Kiln, Oven, Drier, and Kettle Operators and Tenders"
+51-9061,8740,"Inspectors, Testers, Sorters, Samplers, and Weighers"
+51-9111,8800,Packaging and Filling Machine Operators and Tenders
+51-9123,8810,"Painting, Coating, and Decorating Workers"
+51-9124,8810,"Coating, Painting, and Spraying Machine Setters, Operators, and Tenders"
+51-9141,8990,Semiconductor Processing Technicians
+51-9161,7905,Computer Numerically Controlled Tool Operators
+51-9162,7905,Computer Numerically Controlled Tool Programmers
+51-9191,8850,Adhesive Bonding Machine Operators and Tenders
+51-9192,8865,"Cleaning, Washing, and Metal Pickling Equipment Operators and Tenders"
+51-9193,8865,Cooling and Freezing Equipment Operators and Tenders
+51-9194,8910,Etchers and Engravers
+51-9195,8920,"Molders, Shapers, and Casters, Except Metal and Plastic"
+51-9196,8930,"Paper Goods Machine Setters, Operators, and Tenders"
+51-9197,8940,Tire Builders
+51-9198,8950,Helpers--Production Workers
+53-1042,9005,"First-Line Supervisors of Helpers, Laborers, and Material Movers, Hand"
+53-1043,9005,First-Line Supervisors of Material-Moving Machine and Vehicle Operators
+53-3032,9130,Heavy and Tractor-Trailer Truck Drivers
+53-7011,9570,Conveyor Operators and Tenders
+53-7021,9510,Crane and Tower Operators
+53-7041,9570,Hoist and Winch Operators
+53-7051,9600,Industrial Truck and Tractor Operators
+53-7062,9620,"Laborers and Freight, Stock, and Material Movers, Hand"
+53-7063,9630,Machine Feeders and Offbearers
+53-7064,9640,"Packers and Packagers, Hand"
+53-7065,9645,Stockers and Order Fillers
+53-7072,9650,"Pump Operators, Except Wellhead Pumpers"
+53-7121,9760,"Tank Car, Truck, and Ship Loaders"

@@ -1,0 +1,308 @@
+# Skill Distance Mobility Validation
+<p align="center">
+  <strong>Do O*NET skill distances predict the occupation moves workers actually make?</strong><br>
+  <em>150 manufacturing occupations in the Energy Belt (AL · GA · NC · SC · TN), tested against IPUMS CPS ASEC 2020–2026</em><br>
+</p>
+
+[Try the live tool here](https://yechansota.github.io/Skill-Distance-Mobility-Validation/)
+
+The [Skill Distance Cross-Training Framework](https://github.com/yechansota/Skill-Distance-Explorer) measures how far apart two manufacturing jobs are in ability and skill space, so that cross-training, internal transfers and succession plans can rest on evidence rather than intuition. A distance score is only useful if it reflects something real. This repository asks a direct question: **when workers change occupations, do they tend to move between jobs that the framework calls close?**
+
+To answer it, I matched the framework's 150 occupations to the U.S. Census occupation codes used in the Current Population Survey, counted the moves between each pair of occupations in the 2020–2026 Annual Social and Economic Supplement, and tested whether distance predicts those counts after controlling for how many workers leave each origin job and how many enter each destination job.
+
+## Key Findings
+
+| | Result |
+|---|---|
+| **Distance predicts moves** | Each 1 SD increase in CHC-weighted distance goes with **54% fewer moves** (rate ratio 0.46, 95% CI 0.39–0.54, p < 0.001) |
+| **Holds across checks** | Rate ratios of 0.45–0.51 in every data-quality specification (table below) |
+| **CHC weights not supported** | Equal-weight distance predicts moves as well as or slightly better than CHC-weighted distance (5-fold CV deviance 4,576 vs 4,584; CHC better in 0 of 5 seeds) |
+| **Which gaps matter (exploratory)** | Gaps in Gc abilities and general skills deter moves most; Gf ability gaps show no clear effect, the opposite of the weighting rationale |
+| **Distance bands** | 0.73 moves per 1,000 origin workers below distance 10, 0.29 at 10–12, 0.15 above 12 |
+
+![Move rate by distance band](fig_validation_bands.png)
+
+The main result is that **the distance measure carries real information about mobility**, but the theory-driven weights add nothing beyond an unweighted distance. The weights are therefore best read as a design choice, not as an empirically calibrated feature.
+
+## Data Integrity First
+
+Before any model was run, the CPS extract was checked for two problems that inflate occupation moves.
+
+**1. Allocated last-year occupation.** When a respondent does not report their job last year (OCCLY), the Census Bureau fills it in from a similar respondent. The IPUMS flag QOCCLY marks these records. In this extract, 18–22% of OCCLY values were allocated each year, and **allocated records showed a 42–46% "mover" rate, compared with 6–8% for reported records**. In the mapped manufacturing sample, 82% of the 5,086 moves in the unfiltered data came from allocated records. These are mostly artifacts, not real moves, so the main specification drops them.
+
+**2. Repeat respondents.** The CPS interviews the same household in consecutive years, so about 55% of 2021–2025 records repeat a person seen in another year. The main specification keeps each person (CPSIDP) once, in the first year observed.
+
+| Year | OCCLY allocated | Mover rate, allocated | Mover rate, reported | Repeat person |
+|---|---|---|---|---|
+| 2020 | 22.1% | 43.1% | 6.6% | 27.9% |
+| 2021 | 20.9% | 42.5% | 6.7% | 55.2% |
+| 2022 | 21.3% | 44.0% | 7.9% | 56.9% |
+| 2023 | 20.6% | 44.9% | 7.5% | 58.0% |
+| 2024 | 19.8% | 44.6% | 6.7% | 58.2% |
+| 2025 | 18.7% | 45.8% | 6.1% | 55.0% |
+| 2026 | 18.1% | 43.0% | 6.3% | 26.9% |
+
+Source: `validation_results/extract_integrity_by_year.csv`, all employed workers aged 18–64 in the extract.
+
+## Validation Design
+
+| Element | Choice |
+|---|---|
+| **Sample** | IPUMS CPS ASEC 2020–2026, employed at the survey, aged 18–64 |
+| **Move** | Longest job last year (OCCLY) differs from current job (OCC); both in 2018 Census occupation codes |
+| **Crosswalk** | Census Bureau 2018 occupation code list with SOC crosswalk: 150 SOCs map to 108 Census codes; where several SOCs share one Census code, the Census-level distance is the mean of the SOC distances |
+| **Unit** | Ordered pair of Census occupations (origin → destination), 7,402 pairs in the main sample |
+| **Model** | Poisson pseudo-maximum likelihood (PPML) with origin and destination fixed effects; standard errors clustered by origin |
+| **Comparison** | CHC-weighted vs equal-weight vs angular distance, in-sample and by 5-fold cross-validated deviance (5 random seeds) |
+| **Main sample** | 56,342 workers, 817 movers, 523 pairs with at least one move |
+
+The fixed effects absorb the size of each occupation and its general openness to movers, so the distance coefficient reflects **which destinations** workers choose, not how many workers a job has.
+
+### Robustness
+
+![Robustness across specifications](fig_validation_robustness.png)
+
+| Specification | Workers | Movers | Pairs with moves | Coef. per SD (SE) | Rate ratio |
+|---|---|---|---|---|---|
+| All records | 80,137 | 5,086 | 1,227 | −1.572 (0.170) | 0.21 |
+| Allocated OCCLY dropped | 66,317 | 917 | 561 | −0.772 (0.081) | 0.46 |
+| One record per person | 66,931 | 4,462 | 1,150 | −1.587 (0.172) | 0.20 |
+| **Main: both restrictions** | **56,342** | **817** | **523** | **−0.780 (0.082)** | **0.46** |
+| Main, ASEC survey weights | 56,342 | 817 | 523 | −0.799 (0.093) | 0.45 |
+| Main, one-to-one codes only (81 of 108) | 45,117 | 496 | 284 | −0.670 (0.093) | 0.51 |
+
+The distance effect is significant in every specification. It is about twice as strong in the unfiltered data, which is exactly what allocated moves would produce: an imputed last-year job is more likely to be unrelated to the current job. CHC-weighted distance did not beat equal-weight distance in any seed of any specification.
+
+### Distance Comparison (main sample)
+
+| Distance | Coef. per SD (SE) | Rate ratio | 5-fold CV deviance | Deviance explained vs fixed effects only |
+|---|---|---|---|---|
+| CHC-weighted Euclidean | −0.780 (0.082) | 0.458 | 4,583.8 | 11.9% |
+| Equal-weight Euclidean | −0.795 (0.082) | 0.451 | 4,576.4 | 12.0% |
+| Angular (1 − cosine) | −0.841 (0.102) | 0.431 | 4,583.6 | 11.6% |
+
+The three measures are close substitutes. Lower CV deviance means better out-of-sample prediction.
+
+### Exploratory: Which Gaps Deter Moves?
+
+![Group penalties](fig_validation_groups.png)
+
+Replacing the single distance with the squared gap in each dimension group (each scaled to 1 SD) gives the penalty each group carries in observed moves. These estimates are exploratory: the groups are correlated and some are small.
+
+| Group | Dimensions | Framework weight | Penalty (SE) |
+|---|---|---|---|
+| Gc abilities | 6 | 0.8 | −0.762 (0.216) |
+| Other skills | 19 | 1.0 | −0.701 (0.140) |
+| Physical abilities | 8 | 1.2 | −0.195 (0.057) |
+| Physical skills | 3 | 1.1 | −0.187 (0.086) |
+| Gf abilities | 11 | 1.5 | −0.123 (0.177) |
+| Other abilities | 14 | 1.0 | −0.028 (0.106) |
+| Sensory abilities | 12 | 1.1 | +0.025 (0.103) |
+| Gc-like skills | 9 | 0.9 | +0.282 (0.217) |
+| Gf-like skills | 4 | 1.2 | +0.293 (0.278) |
+
+The framework gives Gf abilities the largest weight and Gc abilities the smallest. Observed moves point the other way: Gc ability gaps carry the largest penalty, and the Gf ability penalty is not distinguishable from zero. One reading is that the framework's weights describe how hard a gap is to **train**, while CPS moves reflect who is **hired** into a job, where communication and procedural requirements may screen candidates more than reasoning ability. This repository does not test that explanation.
+
+**Age and cognitive tilt (exploratory).** Among movers aged 50–64, the change in CTI from origin to destination averaged +0.017, compared with −0.001 (18–34) and −0.003 (35–49). With year fixed effects, the age-50-plus difference is +0.019 (SE 0.009, p = 0.03). The effect is small and based on 142 older movers, so it is reported for completeness only.
+
+---
+
+## The Framework Being Tested
+
+The distance calculations are grounded in the **Cattell-Horn-Carroll (CHC) model** of human intelligence ([Schneider & McGrew, 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC9959556/)), which distinguishes two broad kinds of cognitive ability:
+
+* **Fluid Intelligence (Gf):** reasoning with novel information, recognizing patterns, adapting to new situations. Gf typically peaks in early adulthood and declines gradually with age.
+* **Crystallized Intelligence (Gc):** accumulated knowledge, procedural expertise and judgment. Gc is preserved, and often grows, across a career.
+
+![CTI Profile Map](fig1_cti_map.png)
+
+### The Cognitive Tilt Index (CTI)
+
+```
+CTI = (Gc_mean - Gf_mean) / (Gc_mean + Gf_mean)
+```
+
+A positive CTI means the job leans on crystallized intelligence (experience, institutional knowledge, judgment). A negative CTI means it leans on fluid intelligence (adaptability, quick learning). The normalized-difference form is bounded between −1 and +1, scale-invariant and symmetric around zero, the same structure used in indices such as NDVI. For example, Production, Planning, and Expediting Clerks have a CTI of +0.31, while Computer Numerically Controlled Tool Operators have +0.11.
+
+### The 86-Dimensional Occupational Vector
+
+O\*NET rates each occupation on **52 Abilities** and **35 Skills**, each on two scales: Importance (IM, 1–5) and Level (LV, 0–7). Each dimension's composite score is
+
+```
+C = IM × LV
+```
+
+so a dimension scores high only when it is both important and required at a high level. Ratings that O\*NET flags as "Recommend Suppress" or "Not Relevant" are removed, and dimensions missing for more than 70% of occupations are dropped. This removes **Dynamic Flexibility**, leaving **86 dimensions (51 Abilities + 35 Skills)** for the 150 Energy Belt occupations: a 150 × 86 matrix.
+
+### Mapping CHC Theory to O\*NET Abilities
+
+O\*NET Abilities are not pre-labeled by CHC factor, so I classified them from the CHC literature ([McGrew, 2009](http://www.iapsych.com/chcdefs.pdf)), using one rule: **if the ability requires on-the-spot reasoning with novel stimuli, it is Gf; if it draws on accumulated knowledge and practiced procedures, it is Gc.**
+
+| Group | Count | Abilities |
+|---|---|---|
+| **Gf** | 11 | Inductive Reasoning, Deductive Reasoning, Category Flexibility, Flexibility of Closure, Speed of Closure, Perceptual Speed, Spatial Orientation, Visualization, Memorization, Fluency of Ideas, Originality |
+| **Gc** | 6 | Oral Comprehension, Written Comprehension, Oral Expression, Written Expression, Problem Sensitivity, Information Ordering |
+| **Physical** | 8 | Static Strength, Explosive Strength, Dynamic Strength, Trunk Strength, Stamina, Extent Flexibility, Gross Body Coordination, Gross Body Equilibrium |
+| **Sensory** | 12 | Near Vision, Far Vision, Visual Color Discrimination, Night Vision, Peripheral Vision, Depth Perception, Glare Sensitivity, Hearing Sensitivity, Auditory Attention, Sound Localization, Speech Recognition, Speech Clarity |
+| **Other** | 14 | 10 psychomotor (e.g., Manual Dexterity, Control Precision, Reaction Time) and 4 other cognitive (Selective Attention, Time Sharing, Number Facility, Mathematical Reasoning) |
+
+### Weighted Distance Calculation
+
+**Step 1: Standardization.** Every dimension is z-scored across the 150 occupations, so a difference of 1.0 means the same relative gap in any dimension.
+
+**Step 2: Weighted Euclidean distance.** Each dimension carries a weight from two factors: its CHC alignment and its trainability tier (Abilities are enduring attributes; Skills are developed capacities).
+
+|  | Gf-aligned | Neutral | Gc-aligned | Physical / Sensory |
+|---|---|---|---|---|
+| **Ability** | **1.5x** | 1.0x | **0.8x** | 1.2x (Physical) / 1.1x (Sensory) |
+| **Skill** | **1.2x** | 1.0x | **0.9x** | **1.1x** (Equipment Maintenance, Repairing, Installation) |
+
+Gf-like Skills are Critical Thinking, Complex Problem Solving, Active Learning and Learning Strategies. Gc-like Skills are Reading Comprehension, Speaking, Writing, Active Listening, Instructing, Social Perceptiveness, Negotiation, Persuasion and Service Orientation.
+
+```
+distance(A, B) = √( Σᵢ wᵢ × (Aᵢ - Bᵢ)² )
+
+  i   = each of the 86 dimensions
+  wᵢ  = weight for dimension i
+  Aᵢ  = z-score of occupation A on dimension i
+```
+
+**Step 3: A worked example.** Machinists (51-4041) and Welders, Cutters, Solderers, and Brazers (51-4121) are 9.42 apart. The largest contributions come from these dimensions:
+
+| Dimension | Group | Machinist (z) | Welder (z) | Weight | Contribution | Share of total |
+|---|---|---|---|---|---|---|
+| Glare Sensitivity | Sensory ability | −1.10 | +1.47 | 1.1 | 7.27 | 8% |
+| Equipment Maintenance | Physical skill | +0.43 | −1.68 | 1.1 | 4.87 | 5% |
+| Coordination | Other skill | +0.30 | −1.89 | 1.0 | 4.78 | 5% |
+| Explosive Strength | Physical ability | +0.42 | +2.30 | 1.2 | 4.24 | 5% |
+| Installation | Physical skill | +0.70 | −1.13 | 1.1 | 3.68 | 4% |
+
+By group, sensory abilities contribute 24% of the squared distance for this pair and Gc abilities 3%.
+
+### Why Knowledge Is Excluded
+
+O\*NET Knowledge areas (domain content such as metallurgy or accounting) are the most trainable component and are taught directly through instruction and on-the-job training. Including them would make jobs with different subject matter but similar ability profiles look far apart. The distance therefore uses Abilities and Skills only.
+
+## How to Read the Distance Numbers
+
+Across the 11,175 pairs of the 150 occupations, distances range from 3.76 to 28.07 (median 12.59). The bands below are set by what the CPS shows about actual moves:
+
+| Distance | Share of pairs | Observed moves per 1,000 origin workers (mean across pairs) |
+|---|---|---|
+| Below 10 | 28.4% | 0.73 |
+| 10 to 12 | 16.4% | 0.29 |
+| Above 12 | 55.2% | 0.15 |
+
+**Bands describe how often workers actually make these moves, not how long training takes.** No training-time data were used, so the tool does not translate distance into weeks or months. In the tool, distances of 12 and above are grayed out.
+
+## Practical Applications
+
+**Internal transfers.** A Welding, Soldering, and Brazing Machine Setter, Operator, and Tender (51-4122) is 7.50 from a Machinist (51-4041), and a Laborer and Freight, Stock, and Material Mover (53-7062) is 9.99. Both are in the band where moves are most common.
+
+**Cross-training priorities.** The nearest occupations to Machinists are Extruding and Forming Machine Setters, Operators, and Tenders, Synthetic and Glass Fibers (51-6091, 5.59) and Multiple Machine Tool Setters, Operators, and Tenders, Metal and Plastic (51-4081, 5.97). The tool lists every occupation's nearest neighbors.
+
+**Succession planning.** The CTI shows how experience-dependent a role is, and the distance shows who is closest to it.
+
+**Aging workforce retention.** For a welder (51-4121) moving away from heavy physical work, Inspectors, Testers, Sorters, Samplers, and Weighers (51-9061) is 9.34 away, within the band of common moves.
+
+These distances are a starting point for a conversation. They do not capture licenses, certifications or employer-specific requirements.
+
+## Limitations
+
+### 1. Closed Set of Occupations
+Only moves among the 150 framework occupations are modeled. Of the 2,177 workers in the clean sample whose last-year job was one of these occupations and who changed occupation, **65% moved to a job outside the set** (`validation_results/closed_set_coverage.csv`). The results describe destination choice within manufacturing-related jobs, not all mobility.
+
+### 2. Census Code Averaging
+The CPS codes occupations more coarsely than O\*NET. Where several SOC occupations share one Census code, the distance is averaged. Restricting to the 81 one-to-one codes gives a similar result (rate ratio 0.51).
+
+### 3. Remaining Measurement Error
+Dropping allocated OCCLY removes the largest source of false moves, but reported occupations still contain coding error, and OCCLY refers to the longest job last year, so short spells are missed. The main estimates use unweighted counts; ASEC weights give nearly the same coefficient.
+
+### 4. National Data, Regional Framework
+The 150 occupations were selected for the Energy Belt states, but the CPS moves are national. State-level samples are too small for pair-level counts.
+
+### 5. Gf/Gc Mapping Is an Approximation
+Five of the 11 Gf abilities belong to adjacent CHC broad abilities (Visualization and Spatial Orientation to Gv, Memorization to Gwm, Fluency of Ideas and Originality to Gr). A sensitivity analysis across three definitions (Broad 11/6, Intermediate 8/6, Strict 6/4) gave Spearman rank correlations of CTI of 0.949 (Broad vs Intermediate), 0.888 (Broad vs Strict) and 0.962 (Intermediate vs Strict). The Gc-dependent top 10 overlapped 6 of 10 between Broad and Strict; the Gf-dependent top 10 overlapped 3 of 10.
+
+![CTI Sensitivity](fig_sensitivity.png)
+
+### 6. CTI and Workforce Age
+CTI was compared with BLS CPS Table 11b (2024) for matched manufacturing occupations. CTI was **negatively** correlated with the share of workers aged 55 and older (Pearson r = −0.309, p = 0.005, n = 82) and unrelated to median age (r = −0.059, p = 0.67, n = 54). Age structure appears to reflect entry pathways and tenure (apprenticeship trades retain workers for decades) more than cognitive tilt. CTI describes the cognitive profile of a role, not the age of the people in it.
+
+![CTI Validation](fig_cti_validation.png)
+
+## Reproducing the Results
+
+### 1. Setup
+
+```
+pip install pandas numpy scipy matplotlib scikit-learn openpyxl networkx statsmodels
+```
+
+### 2. Build the CPS extract (not included in this repository)
+
+The IPUMS CPS terms of use do not allow the microdata to be redistributed, so each user builds the same extract with a free IPUMS account at [cps.ipums.org](https://cps.ipums.org):
+
+| Setting | Value |
+|---|---|
+| Samples | ASEC 2020, 2021, 2022, 2023, 2024, 2025, 2026 (no Basic Monthly samples) |
+| Variables | YEAR, CPSIDP, ASECWT, AGE, EMPSTAT, OCC, OCCLY, QOCCLY |
+| Case selection (optional) | AGE 18–64; EMPSTAT 10 or 12 |
+| Format | CSV, rectangular person records |
+
+Save the file in this folder (for example `cps_00003.csv.gz`).
+
+### 3. Run
+
+```
+python3 skill_distance_validation.py --onet-dir . --cps cps_00003.csv.gz \
+    --crosswalk census_occ_2018_crosswalk.txt --out validation_results
+
+python3 skill_distance_robustness.py --onet-dir . --cps cps_00003.csv.gz \
+    --crosswalk census_occ_2018_crosswalk.txt --out validation_results --seeds 5
+
+python3 make_validation_figures.py
+```
+
+Both scripts write their tables to `validation_results/`, and the figure script reads them from there. The robustness run takes several minutes per specification; `--specs main` runs one specification at a time. The validation script also writes a pair-level table (`pair_table.csv`). It is excluded from the repository by `.gitignore` because it contains small cell counts derived from the microdata.
+
+### 4. Rebuild the interactive tool
+
+```
+python3 skill_distance_final.py
+```
+
+This writes `output_figures/skill_explorer.html` (published here as `index.html`) and `output_figures/fig1_cti_map.png`. The HTML file is self-contained and can be opened in any browser.
+
+## Data Sources and Attribution
+
+* **O\*NET.** `Abilities.xlsx` and `Skills.xlsx` are from the [O\*NET Database](https://www.onetcenter.org/database.html) by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. Yechan (Sean) Kim has modified all or some of this information: the ratings are combined into weighted occupational distance scores and the interactive tool. USDOL/ETA has not approved, endorsed, or tested these modifications.
+* **IPUMS CPS.** CPS ASEC microdata from IPUMS CPS, University of Minnesota, [www.ipums.org](https://www.ipums.org). Please cite IPUMS CPS as shown on the [IPUMS CPS citation page](https://cps.ipums.org/cps/citation.shtml). No microdata are included in this repository.
+* **U.S. Census Bureau.** `census_occ_2018_crosswalk.txt` is a text export of the 2018 Census Occupation Code List with Crosswalk, a public U.S. government work.
+* **U.S. Bureau of Labor Statistics.** `cpsaat11b.xlsx` is CPS Table 11b (2024), a public U.S. government work.
+
+The MIT license in this repository covers the code only; the O\*NET data remain under CC BY 4.0.
+
+## Repository
+
+```
+Skill-Distance-Mobility-Validation/
+├── index.html                        ← Interactive tool (GitHub Pages)
+├── README.md                         ← This file
+├── LICENSE                           ← MIT (code only)
+├── CITATION.cff                      ← How to cite this repository
+├── skill_distance_final.py           ← Framework: CTI, weighted distances, interactive tool
+├── skill_distance_validation.py      ← CPS validation (main specification)
+├── skill_distance_robustness.py      ← Robustness specifications and extract integrity checks
+├── make_validation_figures.py        ← Validation figures from validation_results/
+├── cti_validation.py                 ← CTI external validation and sensitivity analysis
+├── census_occ_2018_crosswalk.txt     ← Census 2018 occupation code crosswalk
+├── Abilities.xlsx, Skills.xlsx       ← O*NET data (CC BY 4.0)
+├── cpsaat11b.xlsx                    ← BLS CPS Table 11b (2024)
+├── validation_results/               ← Published summary tables (no microdata)
+└── fig_*.png                         ← Figures used in this README
+```
+
+---
+
+Yechan Kim — Georgia Institute of Technology, M.S. Analytics (expected 2027)

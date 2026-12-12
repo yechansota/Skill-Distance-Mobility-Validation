@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Skill Distance Mobility Validation: Do O*NET Skill Distances Predict Occupation Moves?"
+abstract: "A validation of an O*NET-based skill distance framework for 150 Energy Belt manufacturing occupations against observed occupation moves in IPUMS CPS ASEC 2020-2026, using Poisson pseudo-maximum likelihood with origin and destination fixed effects and data-quality checks for allocated occupation codes and repeat respondents."
+authors:
+  - family-names: Kim
+    given-names: Yechan
+    alias: Sean Kim
+repository-code: "https://github.com/yechansota/Skill-Distance-Mobility-Validation"
+url: "https://yechansota.github.io/Skill-Distance-Mobility-Validation/"
+license: MIT
+keywords:
+  - skill distance
+  - occupational mobility
+  - cross-training
+  - manufacturing
+  - O*NET
+  - Current Population Survey
