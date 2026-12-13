@@ -109,7 +109,7 @@ The framework gives Gf abilities the largest weight and Gc abilities the smalles
 
 ## The Framework Being Tested
 
-The distance calculations are grounded in the **Cattell-Horn-Carroll (CHC) model** of human intelligence ([Schneider & McGrew, 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC9959556/)), which distinguishes two broad kinds of cognitive ability:
+The distance calculations are grounded in the **Cattell-Horn-Carroll (CHC) model** of human intelligence ([Schneider & McGrew, 2018](https://www.guilford.com/books/Contemporary-Intellectual-Assessment/Flanagan-McDonough/9781462535781/contents)), which distinguishes two broad kinds of cognitive ability:
 
 * **Fluid Intelligence (Gf):** reasoning with novel information, recognizing patterns, adapting to new situations. Gf typically peaks in early adulthood and declines gradually with age.
 * **Crystallized Intelligence (Gc):** accumulated knowledge, procedural expertise and judgment. Gc is preserved, and often grows, across a career.
@@ -136,7 +136,7 @@ so a dimension scores high only when it is both important and required at a high
 
 ### Mapping CHC Theory to O\*NET Abilities
 
-O\*NET Abilities are not pre-labeled by CHC factor, so I classified them from the CHC literature ([McGrew, 2009](http://www.iapsych.com/chcdefs.pdf)), using one rule: **if the ability requires on-the-spot reasoning with novel stimuli, it is Gf; if it draws on accumulated knowledge and practiced procedures, it is Gc.**
+O\*NET Abilities are not pre-labeled by CHC factor, so I classified them using the CHC narrow-ability definitions compiled by McGrew ([CHC definitions](http://www.iapsych.com/chcdefs.pdf)) and one rule: **if the ability requires on-the-spot reasoning with novel stimuli, it is Gf; if it draws on accumulated knowledge and practiced procedures, it is Gc.**
 
 | Group | Count | Abilities |
 |---|---|---|
