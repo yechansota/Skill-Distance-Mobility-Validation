@@ -111,8 +111,8 @@ The framework gives Gf abilities the largest weight and Gc abilities the smalles
 
 The distance calculations are grounded in the **Cattell-Horn-Carroll (CHC) model** of human intelligence ([Schneider & McGrew, 2018](https://www.guilford.com/books/Contemporary-Intellectual-Assessment/Flanagan-McDonough/9781462535781/contents)), which distinguishes two broad kinds of cognitive ability:
 
-* **Fluid Intelligence (Gf):** reasoning with novel information, recognizing patterns, adapting to new situations. Gf typically peaks in early adulthood and declines gradually with age.
-* **Crystallized Intelligence (Gc):** accumulated knowledge, procedural expertise and judgment. Gc is preserved, and often grows, across a career.
+* **Fluid Intelligence (Gf):** reasoning with novel information, recognizing patterns, adapting to new situations. On average, Gf declines from early to middle adulthood ([Horn & Cattell, 1967](https://www.scilit.com/publications/c938bf3a2116ee1829976c78bc2cdef7); [McArdle & Hofer, 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4523296)).
+* **Crystallized Intelligence (Gc):** accumulated knowledge, procedural expertise and judgment. Gc is relatively maintained and can grow over much of the life span (same sources).
 
 ![CTI Profile Map](fig1_cti_map.png)
 
@@ -122,7 +122,7 @@ The distance calculations are grounded in the **Cattell-Horn-Carroll (CHC) model
 CTI = (Gc_mean - Gf_mean) / (Gc_mean + Gf_mean)
 ```
 
-A positive CTI means the job leans on crystallized intelligence (experience, institutional knowledge, judgment). A negative CTI means it leans on fluid intelligence (adaptability, quick learning). The normalized-difference form is bounded between −1 and +1, scale-invariant and symmetric around zero, the same structure used in indices such as NDVI. For example, Production, Planning, and Expediting Clerks have a CTI of +0.31, while Computer Numerically Controlled Tool Operators have +0.11.
+A higher CTI means the job leans more on crystallized intelligence (experience, institutional knowledge, judgment); a lower CTI means it leans more on fluid intelligence (adaptability, quick learning). The normalized-difference form is bounded between −1 and +1, scale-invariant and symmetric around zero, the same structure as the Normalized Difference Vegetation Index ([NDVI](https://en.wikipedia.org/wiki/Normalized_difference_vegetation_index)). In this data all 150 occupations are positive, from +0.04 (Welders, Cutters, Solderers, and Brazers) to +0.33 (Human Resources Specialists), so CTI is best read as a ranking. For example, Production, Planning, and Expediting Clerks have a CTI of +0.31, while Computer Numerically Controlled Tool Operators have +0.11.
 
 ### The 86-Dimensional Occupational Vector
 
@@ -222,12 +222,12 @@ Dropping allocated OCCLY removes the largest source of false moves, but reported
 The 150 occupations were selected for the Energy Belt states, but the CPS moves are national. State-level samples are too small for pair-level counts.
 
 ### 5. Gf/Gc Mapping Is an Approximation
-Five of the 11 Gf abilities belong to adjacent CHC broad abilities (Visualization and Spatial Orientation to Gv, Memorization to Gwm, Fluency of Ideas and Originality to Gr). A sensitivity analysis across three definitions (Broad 11/6, Intermediate 8/6, Strict 6/4) gave Spearman rank correlations of CTI of 0.949 (Broad vs Intermediate), 0.888 (Broad vs Strict) and 0.962 (Intermediate vs Strict). The Gc-dependent top 10 overlapped 6 of 10 between Broad and Strict; the Gf-dependent top 10 overlapped 3 of 10.
+Five of the 11 Gf abilities belong to adjacent CHC broad abilities (Visualization and Spatial Orientation to Gv, Memorization to Gl, Fluency of Ideas and Originality to Gr). Of the remaining six, Flexibility of Closure and Speed of Closure are Gv and Perceptual Speed is Gs in the CHC definitions, so only Inductive and Deductive Reasoning map directly to Gf; the "Strict" set below is still broader than CHC Gf proper. Among the Gc abilities, Written Comprehension and Written Expression sit closer to Grw, and Problem Sensitivity and Information Ordering have no direct Gc counterpart. A sensitivity analysis across three definitions (Broad 11/6, Intermediate 8/6, Strict 6/4) gave Spearman rank correlations of CTI of 0.949 (Broad vs Intermediate), 0.888 (Broad vs Strict) and 0.962 (Intermediate vs Strict). The Gc-dependent top 10 overlapped 6 of 10 between Broad and Strict; the Gf-dependent top 10 overlapped 3 of 10.
 
 ![CTI Sensitivity](fig_sensitivity.png)
 
 ### 6. CTI and Workforce Age
-CTI was compared with BLS CPS Table 11b (2024) for matched manufacturing occupations. CTI was **negatively** correlated with the share of workers aged 55 and older (Pearson r = −0.309, p = 0.005, n = 82) and unrelated to median age (r = −0.059, p = 0.67, n = 54). Age structure appears to reflect entry pathways and tenure (apprenticeship trades retain workers for decades) more than cognitive tilt. CTI describes the cognitive profile of a role, not the age of the people in it.
+CTI was compared with BLS CPS Table 11b (2025 annual averages, which BLS notes are 11-month averages excluding October 2025) for 83 matched manufacturing occupations. CTI was **negatively** correlated with the share of workers aged 55 and older (Pearson r = −0.309, p = 0.005, n = 82) and unrelated to median age (r = −0.059, p = 0.67, n = 54). One possible reading, not tested here, is that age structure reflects entry pathways and tenure more than cognitive tilt. CTI describes the cognitive profile of a role, not the age of the people in it.
 
 ![CTI Validation](fig_cti_validation.png)
 
@@ -279,7 +279,7 @@ This writes `output_figures/skill_explorer.html` (published here as `index.html`
 * **O\*NET.** `Abilities.xlsx` and `Skills.xlsx` are from the [O\*NET Database](https://www.onetcenter.org/database.html) by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. Yechan (Sean) Kim has modified all or some of this information: the ratings are combined into weighted occupational distance scores and the interactive tool. USDOL/ETA has not approved, endorsed, or tested these modifications.
 * **IPUMS CPS.** CPS ASEC microdata from IPUMS CPS, University of Minnesota, [www.ipums.org](https://www.ipums.org). Please cite IPUMS CPS as shown on the [IPUMS CPS citation page](https://cps.ipums.org/cps/citation.shtml). No microdata are included in this repository.
 * **U.S. Census Bureau.** `census_occ_2018_crosswalk.txt` is a text export of the 2018 Census Occupation Code List with Crosswalk, a public U.S. government work.
-* **U.S. Bureau of Labor Statistics.** `cpsaat11b.xlsx` is CPS Table 11b (2024), a public U.S. government work.
+* **U.S. Bureau of Labor Statistics.** `cpsaat11b.xlsx` is CPS Table 11b (2025 annual averages), a public U.S. government work.
 
 The MIT license in this repository covers the code only; the O\*NET data remain under CC BY 4.0.
 
@@ -298,7 +298,7 @@ Skill-Distance-Mobility-Validation/
 ├── cti_validation.py                 ← CTI external validation and sensitivity analysis
 ├── census_occ_2018_crosswalk.txt     ← Census 2018 occupation code crosswalk
 ├── Abilities.xlsx, Skills.xlsx       ← O*NET data (CC BY 4.0)
-├── cpsaat11b.xlsx                    ← BLS CPS Table 11b (2024)
+├── cpsaat11b.xlsx                    ← BLS CPS Table 11b (2025 annual averages)
 ├── validation_results/               ← Published summary tables (no microdata)
 └── fig_*.png                         ← Figures used in this README
 ```

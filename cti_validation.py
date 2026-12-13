@@ -5,7 +5,7 @@ Validates the Cognitive Tilt Index (CTI) against BLS employment age data
 and tests sensitivity of Gf/Gc classification choices.
 
 Setup:
-  1. Download BLS Table 11b (2024) from:
+  1. Download BLS Table 11b (2025 annual averages) from:
      https://www.bls.gov/cps/cpsaat11b.xlsx
      Save as: cpsaat11b.xlsx (same directory as this script)
 
@@ -348,7 +348,7 @@ def fig_validation(matched, cti, titles):
 
         ax1.legend(fontsize=12, loc='upper left')
         ax1.set_xlabel('CTI (← Gf-dependent | Gc-dependent →)', fontsize=12)
-        ax1.set_ylabel('Median Age (BLS 2024)', fontsize=12)
+        ax1.set_ylabel('Median Age (BLS 2025)', fontsize=12)
         ax1.grid(True, alpha=0.15)
 
         print(f"  Median Age: Pearson r={r:.3f} (p={p:.4f}), Spearman ρ={rho:.3f} (p={p_rho:.4f}), n={len(x_m)}")
@@ -384,7 +384,7 @@ def fig_validation(matched, cti, titles):
 
         ax2.legend(fontsize=12, loc='upper left')
         ax2.set_xlabel('CTI (← Gf-dependent | Gc-dependent →)', fontsize=12)
-        ax2.set_ylabel('% Workers Aged 55+ (BLS 2024)', fontsize=12)
+        ax2.set_ylabel('% Workers Aged 55+ (BLS 2025)', fontsize=12)
         ax2.grid(True, alpha=0.15)
 
         print(f"  % 55+: Pearson r={r2:.3f} (p={p2:.4f}), Spearman ρ={rho2:.3f} (p={p_rho2:.4f}), n={len(x_p)}")
