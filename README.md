@@ -93,7 +93,7 @@ Replacing the single distance with the squared gap in each dimension group (each
 |---|---|---|---|
 | Gc abilities | 6 | 0.8 | −0.762 (0.216) |
 | Other skills | 19 | 1.0 | −0.701 (0.140) |
-| Physical abilities | 8 | 1.2 | −0.195 (0.057) |
+| Physical abilities | 9 | 1.2 | −0.195 (0.057) |
 | Physical skills | 3 | 1.1 | −0.187 (0.086) |
 | Gf abilities | 11 | 1.5 | −0.123 (0.177) |
 | Other abilities | 14 | 1.0 | −0.028 (0.106) |
@@ -122,9 +122,9 @@ The distance calculations are grounded in the **Cattell-Horn-Carroll (CHC) model
 CTI = (Gc_mean - Gf_mean) / (Gc_mean + Gf_mean)
 ```
 
-A higher CTI means the job leans more on crystallized intelligence (experience, institutional knowledge, judgment); a lower CTI means it leans more on fluid intelligence (adaptability, quick learning). The normalized-difference form is bounded between −1 and +1, scale-invariant and symmetric around zero, the same structure as the Normalized Difference Vegetation Index ([NDVI](https://en.wikipedia.org/wiki/Normalized_difference_vegetation_index)). In this data all 150 occupations are positive, from +0.04 (Welders, Cutters, Solderers, and Brazers) to +0.33 (Human Resources Specialists), so CTI is best read as a ranking. For example, Production, Planning, and Expediting Clerks have a CTI of +0.31, while Computer Numerically Controlled Tool Operators have +0.11.
+A higher CTI means the job leans more on crystallized intelligence (experience, institutional knowledge, judgment); a lower CTI means it leans more on fluid intelligence (adaptability, quick learning). The normalized-difference form is bounded between −1 and +1, scale-invariant and symmetric around zero, the same structure as the Normalized Difference Vegetation Index ([NDVI](https://en.wikipedia.org/wiki/Normalized_difference_vegetation_index)). In this data all 150 occupations are positive, from +0.04 (Welders, Cutters, Solderers, and Brazers) to +0.35 (Human Resources Specialists), so CTI is best read as a ranking. For example, Production, Planning, and Expediting Clerks have a CTI of +0.33, while Computer Numerically Controlled Tool Operators have +0.11.
 
-### The 86-Dimensional Occupational Vector
+### The 87-Dimensional Occupational Vector
 
 O\*NET rates each occupation on **52 Abilities** and **35 Skills**, each on two scales: Importance (IM, 1–5) and Level (LV, 0–7). Each dimension's composite score is
 
@@ -132,7 +132,7 @@ O\*NET rates each occupation on **52 Abilities** and **35 Skills**, each on two 
 C = IM × LV
 ```
 
-so a dimension scores high only when it is both important and required at a high level. Ratings that O\*NET flags as "Recommend Suppress" or "Not Relevant" are removed, and dimensions missing for more than 70% of occupations are dropped. This removes **Dynamic Flexibility**, leaving **86 dimensions (51 Abilities + 35 Skills)** for the 150 Energy Belt occupations: a 150 × 86 matrix.
+so a dimension scores high only when it is both important and required at a high level. Not Relevant level ratings are scored as 0 (O\*NET gives this flag when no more than two of its analysts rate Importance 2 or higher; here the flagged cells have Importance between 1.00 and 1.50). Keeping O\*NET's published Level for these cells (0 to 0.75) gives almost the same distances (Pearson r = 0.9999). Ratings flagged "Recommend Suppress" are removed, and the 23 cells this leaves empty (0.18%) are filled with the manufacturing mean. All **87 dimensions (52 Abilities + 35 Skills)** are kept for the 150 Energy Belt occupations: a 150 × 87 matrix.
 
 ### Mapping CHC Theory to O\*NET Abilities
 
@@ -142,7 +142,7 @@ O\*NET Abilities are not pre-labeled by CHC factor, so I classified them using t
 |---|---|---|
 | **Gf** | 11 | Inductive Reasoning, Deductive Reasoning, Category Flexibility, Flexibility of Closure, Speed of Closure, Perceptual Speed, Spatial Orientation, Visualization, Memorization, Fluency of Ideas, Originality |
 | **Gc** | 6 | Oral Comprehension, Written Comprehension, Oral Expression, Written Expression, Problem Sensitivity, Information Ordering |
-| **Physical** | 8 | Static Strength, Explosive Strength, Dynamic Strength, Trunk Strength, Stamina, Extent Flexibility, Gross Body Coordination, Gross Body Equilibrium |
+| **Physical** | 9 | Static Strength, Explosive Strength, Dynamic Strength, Trunk Strength, Stamina, Extent Flexibility, Dynamic Flexibility, Gross Body Coordination, Gross Body Equilibrium |
 | **Sensory** | 12 | Near Vision, Far Vision, Visual Color Discrimination, Night Vision, Peripheral Vision, Depth Perception, Glare Sensitivity, Hearing Sensitivity, Auditory Attention, Sound Localization, Speech Recognition, Speech Clarity |
 | **Other** | 14 | 10 psychomotor (e.g., Manual Dexterity, Control Precision, Reaction Time) and 4 other cognitive (Selective Attention, Time Sharing, Number Facility, Mathematical Reasoning) |
 
@@ -162,22 +162,22 @@ Gf-like Skills are Critical Thinking, Complex Problem Solving, Active Learning a
 ```
 distance(A, B) = √( Σᵢ wᵢ × (Aᵢ - Bᵢ)² )
 
-  i   = each of the 86 dimensions
+  i   = each of the 87 dimensions
   wᵢ  = weight for dimension i
   Aᵢ  = z-score of occupation A on dimension i
 ```
 
-**Step 3: A worked example.** Machinists (51-4041) and Welders, Cutters, Solderers, and Brazers (51-4121) are 9.42 apart. The largest contributions come from these dimensions:
+**Step 3: A worked example.** Machinists (51-4041) and Welders, Cutters, Solderers, and Brazers (51-4121) are 8.99 apart. The largest contributions come from these dimensions:
 
 | Dimension | Group | Machinist (z) | Welder (z) | Weight | Contribution | Share of total |
 |---|---|---|---|---|---|---|
-| Glare Sensitivity | Sensory ability | −1.10 | +1.47 | 1.1 | 7.27 | 8% |
-| Equipment Maintenance | Physical skill | +0.43 | −1.68 | 1.1 | 4.87 | 5% |
-| Coordination | Other skill | +0.30 | −1.89 | 1.0 | 4.78 | 5% |
-| Explosive Strength | Physical ability | +0.42 | +2.30 | 1.2 | 4.24 | 5% |
-| Installation | Physical skill | +0.70 | −1.13 | 1.1 | 3.68 | 4% |
+| Coordination | Other skill | +0.30 | −1.89 | 1.0 | 4.78 | 6% |
+| Speed of Limb Movement | Other ability | +0.97 | −1.19 | 1.0 | 4.69 | 6% |
+| Glare Sensitivity | Sensory ability | −0.44 | +1.53 | 1.1 | 4.27 | 5% |
+| Speech Clarity | Sensory ability | −0.15 | −1.93 | 1.1 | 3.47 | 4% |
+| Speech Recognition | Sensory ability | −0.07 | −1.77 | 1.1 | 3.19 | 4% |
 
-By group, sensory abilities contribute 24% of the squared distance for this pair and Gc abilities 3%.
+By group, sensory abilities contribute 19% of the squared distance for this pair and Gc abilities 3%.
 
 ### Why Knowledge Is Excluded
 
@@ -185,25 +185,25 @@ O\*NET Knowledge areas (domain content such as metallurgy or accounting) are the
 
 ## How to Read the Distance Numbers
 
-Across the 11,175 pairs of the 150 occupations, distances range from 3.76 to 28.07 (median 12.59). The bands below are set by what the CPS shows about actual moves:
+Across the 11,175 pairs of the 150 occupations, distances range from 2.69 to 28.87 (median 12.23). The bands below are set by what the CPS shows about actual moves:
 
 | Distance | Share of pairs | Observed moves per 1,000 origin workers (mean across pairs) |
 |---|---|---|
-| Below 10 | 28.4% | 0.73 |
-| 10 to 12 | 16.4% | 0.29 |
-| Above 12 | 55.2% | 0.15 |
+| Below 10 | 33.2% | 0.73 |
+| 10 to 12 | 15.5% | 0.29 |
+| Above 12 | 51.3% | 0.15 |
 
 **Bands describe how often workers actually make these moves, not how long training takes.** No training-time data were used, so the tool does not translate distance into weeks or months. In the tool, distances of 12 and above are grayed out.
 
 ## Practical Applications
 
-**Internal transfers.** A Welding, Soldering, and Brazing Machine Setter, Operator, and Tender (51-4122) is 7.50 from a Machinist (51-4041), and a Laborer and Freight, Stock, and Material Mover (53-7062) is 9.99. Both are in the band where moves are most common.
+**Internal transfers.** A Welding, Soldering, and Brazing Machine Setter, Operator, and Tender (51-4122) is 7.17 from a Machinist (51-4041), and a Laborer and Freight, Stock, and Material Mover (53-7062) is 9.27. Both are in the band where moves are most common.
 
-**Cross-training priorities.** The nearest occupations to Machinists are Extruding and Forming Machine Setters, Operators, and Tenders, Synthetic and Glass Fibers (51-6091, 5.59) and Multiple Machine Tool Setters, Operators, and Tenders, Metal and Plastic (51-4081, 5.97). The tool lists every occupation's nearest neighbors.
+**Cross-training priorities.** The nearest occupations to Machinists are Cutting and Slicing Machine Setters, Operators, and Tenders (51-9032, 5.73) and Multiple Machine Tool Setters, Operators, and Tenders, Metal and Plastic (51-4081, 5.78). The tool lists every occupation's nearest neighbors.
 
 **Succession planning.** The CTI shows how experience-dependent a role is, and the distance shows who is closest to it.
 
-**Aging workforce retention.** For a welder (51-4121) moving away from heavy physical work, Inspectors, Testers, Sorters, Samplers, and Weighers (51-9061) is 9.34 away, within the band of common moves.
+**Aging workforce retention.** For a welder (51-4121) moving away from heavy physical work, Inspectors, Testers, Sorters, Samplers, and Weighers (51-9061) is 9.02 away, within the band of common moves.
 
 These distances are a starting point for a conversation. They do not capture licenses, certifications or employer-specific requirements.
 
@@ -222,12 +222,12 @@ Dropping allocated OCCLY removes the largest source of false moves, but reported
 The 150 occupations were selected for the Energy Belt states, but the CPS moves are national. State-level samples are too small for pair-level counts.
 
 ### 5. Gf/Gc Mapping Is an Approximation
-Five of the 11 Gf abilities belong to adjacent CHC broad abilities (Visualization and Spatial Orientation to Gv, Memorization to Gl, Fluency of Ideas and Originality to Gr). Of the remaining six, Flexibility of Closure and Speed of Closure are Gv and Perceptual Speed is Gs in the CHC definitions, so only Inductive and Deductive Reasoning map directly to Gf; the "Strict" set below is still broader than CHC Gf proper. Among the Gc abilities, Written Comprehension and Written Expression sit closer to Grw, and Problem Sensitivity and Information Ordering have no direct Gc counterpart. A sensitivity analysis across three definitions (Broad 11/6, Intermediate 8/6, Strict 6/4) gave Spearman rank correlations of CTI of 0.949 (Broad vs Intermediate), 0.888 (Broad vs Strict) and 0.962 (Intermediate vs Strict). The Gc-dependent top 10 overlapped 6 of 10 between Broad and Strict; the Gf-dependent top 10 overlapped 3 of 10.
+Five of the 11 Gf abilities belong to adjacent CHC broad abilities (Visualization and Spatial Orientation to Gv, Memorization to Gl, Fluency of Ideas and Originality to Gr). Of the remaining six, Flexibility of Closure and Speed of Closure are Gv and Perceptual Speed is Gs in the CHC definitions, so only Inductive and Deductive Reasoning map directly to Gf; the "Strict" set below is still broader than CHC Gf proper. Among the Gc abilities, Written Comprehension and Written Expression sit closer to Grw, and Problem Sensitivity and Information Ordering have no direct Gc counterpart. A sensitivity analysis across three definitions (Broad 11/6, Intermediate 8/6, Strict 6/4) gave Spearman rank correlations of CTI of 0.954 (Broad vs Intermediate), 0.893 (Broad vs Strict) and 0.962 (Intermediate vs Strict). The Gc-dependent top 10 overlapped 5 of 10 between Broad and Strict; the Gf-dependent top 10 overlapped 3 of 10.
 
 ![CTI Sensitivity](fig_sensitivity.png)
 
 ### 6. CTI and Workforce Age
-CTI was compared with BLS CPS Table 11b (2025 annual averages, which BLS notes are 11-month averages excluding October 2025) for 83 matched manufacturing occupations. CTI was **negatively** correlated with the share of workers aged 55 and older (Pearson r = −0.309, p = 0.005, n = 82) and unrelated to median age (r = −0.059, p = 0.67, n = 54). One possible reading, not tested here, is that age structure reflects entry pathways and tenure more than cognitive tilt. CTI describes the cognitive profile of a role, not the age of the people in it.
+CTI was compared with BLS CPS Table 11b (2025 annual averages, which BLS notes are 11-month averages excluding October 2025) for 83 matched manufacturing occupations. CTI was **negatively** correlated with the share of workers aged 55 and older (Pearson r = −0.307, p = 0.005, n = 82) and unrelated to median age (r = −0.033, p = 0.81, n = 54). One possible reading, not tested here, is that age structure reflects entry pathways and tenure more than cognitive tilt. CTI describes the cognitive profile of a role, not the age of the people in it.
 
 ![CTI Validation](fig_cti_validation.png)
 

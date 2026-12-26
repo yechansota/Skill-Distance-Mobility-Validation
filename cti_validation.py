@@ -110,7 +110,12 @@ def load_onet():
             print(f"  ERROR: {f} not found. Place it in the same directory."); sys.exit(1)
     raw = pd.concat([pd.read_excel('Abilities.xlsx'), pd.read_excel('Skills.xlsx')], ignore_index=True)
     if 'Recommend Suppress' in raw.columns: raw = raw[raw['Recommend Suppress']!='Y']
-    if 'Not Relevant' in raw.columns: raw = raw[raw['Not Relevant']!='Y']
+    if 'Not Relevant' in raw.columns:
+        # O*NET marks a Level rating "Not Relevant" when the element is not important
+        # for the occupation (mean Importance near 1). Score that level as 0 instead of
+        # dropping it, because a dropped rating is later filled with the column mean.
+        not_relevant = (raw['Scale ID'] == 'LV') & (raw['Not Relevant'] == 'Y')
+        raw.loc[not_relevant, 'Data Value'] = 0.0
     raw['Data Value'] = pd.to_numeric(raw['Data Value'], errors='coerce')
     raw = raw.dropna(subset=['Data Value'])
     raw['SOC7'] = raw['O*NET-SOC Code'].astype(str).str.strip().str[:7]

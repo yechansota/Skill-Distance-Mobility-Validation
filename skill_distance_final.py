@@ -2,7 +2,7 @@
 Skill Distance-Based Cross-Training Framework for U.S. Manufacturing
 =====================================================================
 Quantifies cross-training viability between manufacturing occupations using
-O*NET's 86-dimensional skill vectors (51 Abilities + 35 Skills) with weighted
+O*NET's 87-dimensional skill vectors (52 Abilities + 35 Skills) with weighted
 Euclidean distance informed by cognitive aging literature (CHC model).
 
 Extends Project 1: Energy Belt Workforce Aging — 5-Layer Risk Framework
@@ -185,7 +185,12 @@ def load_onet(ab='Abilities.xlsx',sk='Skills.xlsx'):
             print(f"  ERROR: {p} not found"); sys.exit(1)
     raw=pd.concat([pd.read_excel(ab),pd.read_excel(sk)],ignore_index=True)
     if 'Recommend Suppress' in raw.columns: raw=raw[raw['Recommend Suppress']!='Y']
-    if 'Not Relevant' in raw.columns: raw=raw[raw['Not Relevant']!='Y']
+    if 'Not Relevant' in raw.columns:
+        # O*NET marks a Level rating "Not Relevant" when the element is not important
+        # for the occupation (mean Importance near 1). Score that level as 0 instead of
+        # dropping it, because a dropped rating is later filled with the column mean.
+        not_relevant=(raw['Scale ID']=='LV')&(raw['Not Relevant']=='Y')
+        raw.loc[not_relevant,'Data Value']=0.0
     raw['Data Value']=pd.to_numeric(raw['Data Value'],errors='coerce')
     raw=raw.dropna(subset=['Data Value'])
     raw['SOC7']=raw['O*NET-SOC Code'].astype(str).str.strip().str[:7]
@@ -494,7 +499,7 @@ def fig1_cti(df_all,gf,gc,cti,titles):
         fontsize=13)
     ax.set_ylabel('Gf (Fluid Intelligence) Demand Score',fontsize=14)
     ax.set_title('Cognitive Profile Map — Which Knowledge Loss is Most Critical?\n'
-        f'{len(socs)} Manufacturing Occupations | O*NET 86-Dimension Analysis\n'
+        f'{len(socs)} Manufacturing Occupations | O*NET {df_all.shape[1]}-Dimension Analysis\n'
         'Project 1 Layer 4: Knowledge Vacuum — Gc-dependent jobs are knowledge transfer priority #1',
         fontsize=16,fontweight='bold')
     ax.grid(True,alpha=0.12)
@@ -648,7 +653,7 @@ canvas{{width:100%;height:100%}}
 </style></head><body>
 <div class="hdr">
 <div class="hdr-left"><h1>Skill Distance Explorer</h1>
-<p>Energy Belt Manufacturing (GA·TN·SC·NC·AL) | O*NET 86-D Weighted Skill Vectors | {n} Occupations</p></div>
+<p>Energy Belt Manufacturing (GA·TN·SC·NC·AL) | O*NET {df_all.shape[1]}-D Weighted Skill Vectors | {n} Occupations</p></div>
 <button class="help-btn" onclick="document.getElementById('helpModal').classList.add('show')" title="Help">?</button>
 </div>
 
@@ -680,11 +685,11 @@ canvas{{width:100%;height:100%}}
 <h3>Key Metrics</h3>
 <ul>
 <li><strong>CTI</strong> (Cognitive Tilt Index): Measures whether a job relies more on experience (Gc, positive) or adaptability (Gf, negative).<br>
-<em>Example: Production, Planning, and Expediting Clerks CTI = +0.31 (more experience-dependent) vs CNC Tool Operators CTI = +0.11 (closer to balanced)</em></li>
+<em>Example: Production, Planning, and Expediting Clerks CTI = +0.33 (more experience-dependent) vs CNC Tool Operators CTI = +0.11 (closer to balanced)</em></li>
 <li><strong>Degree</strong>: How many other jobs are within cross-training range. Higher = more career mobility options.<br>
-<em>Example: Machinists (Degree 0.54) are a "career hub" with many close occupations, while Software Developers (Degree 0.06) have few close occupations in this manufacturing set.</em></li>
-<li><strong>Distance</strong>: The 86-dimensional weighted Euclidean distance between two occupations. Lower = easier transition.<br>
-<em>Example: Welding Machine Operator &rarr; Machinist (d=7.50) is close. Welder &rarr; Software Developer (d=16.71) is far.</em></li>
+<em>Example: Machinists (Degree 0.52) are a "career hub" with many close occupations, while Software Developers (Degree 0.07) have few close occupations in this manufacturing set.</em></li>
+<li><strong>Distance</strong>: The {df_all.shape[1]}-dimensional weighted Euclidean distance between two occupations. Lower = easier transition.<br>
+<em>Example: Welding Machine Operator &rarr; Machinist (d=7.17) is close. Welder &rarr; Software Developer (d=18.28) is far.</em></li>
 </ul>
 <h3>Distance Interpretation</h3>
 <ul>
