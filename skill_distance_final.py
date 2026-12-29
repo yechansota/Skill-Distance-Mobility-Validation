@@ -693,9 +693,9 @@ canvas{{width:100%;height:100%}}
 </ul>
 <h3>Distance Interpretation</h3>
 <ul>
-<li><strong>Below 10</strong>: Close &mdash; observed job moves are most common (CPS 2020&ndash;2026: on average 0.73 moves per 1,000 workers in the origin job)</li>
-<li><strong>10 &ndash; 12</strong>: Moderate &mdash; moves are less common (0.29 per 1,000)</li>
-<li><strong>Above 12</strong>: Far &mdash; moves are rare (0.15 per 1,000)</li>
+<li><strong>Below 10</strong>: Close &mdash; observed job moves are most common (CPS 2020&ndash;2026: on average 0.67 moves per 1,000 workers in the origin job)</li>
+<li><strong>10 &ndash; 12</strong>: Moderate &mdash; moves are less common (0.34 per 1,000)</li>
+<li><strong>Above 12</strong>: Far &mdash; moves are rare (0.12 per 1,000)</li>
 <li>Bands describe how often workers actually make these moves, not how long training takes.</li>
 </ul>
 <h3>Why Some Office Roles Appear Close to Each Other</h3>

@@ -14,11 +14,11 @@ To answer it, I matched the framework's 150 occupations to the U.S. Census occup
 
 | | Result |
 |---|---|
-| **Distance predicts moves** | Each 1 SD increase in CHC-weighted distance goes with **54% fewer moves** (rate ratio 0.46, 95% CI 0.39–0.54, p < 0.001) |
-| **Holds across checks** | Rate ratios of 0.45–0.51 in every data-quality specification (table below) |
-| **CHC weights not supported** | Equal-weight distance predicts moves as well as or slightly better than CHC-weighted distance (5-fold CV deviance 4,576 vs 4,584; CHC better in 0 of 5 seeds) |
+| **Distance predicts moves** | Each 1 SD increase in CHC-weighted distance goes with **58% fewer moves** (rate ratio 0.42, 95% CI 0.36–0.49, p < 0.001) |
+| **Holds across checks** | Rate ratios of 0.41–0.48 in every data-quality specification (table below) |
+| **CHC weights not supported** | Equal-weight distance predicts moves as well as or slightly better than CHC-weighted distance (5-fold CV deviance 4,520 vs 4,522; CHC better in 1 of 5 seeds) |
 | **Which gaps matter (exploratory)** | Gaps in Gc abilities and general skills deter moves most; Gf ability gaps show no clear effect, the opposite of the weighting rationale |
-| **Distance bands** | 0.73 moves per 1,000 origin workers below distance 10, 0.29 at 10–12, 0.15 above 12 |
+| **Distance bands** | 0.67 moves per 1,000 origin workers below distance 10, 0.34 at 10–12, 0.12 above 12 |
 
 ![Move rate by distance band](fig_validation_bands.png)
 
@@ -64,24 +64,24 @@ The fixed effects absorb the size of each occupation and its general openness to
 
 | Specification | Workers | Movers | Pairs with moves | Coef. per SD (SE) | Rate ratio |
 |---|---|---|---|---|---|
-| All records | 80,137 | 5,086 | 1,227 | −1.572 (0.170) | 0.21 |
-| Allocated OCCLY dropped | 66,317 | 917 | 561 | −0.772 (0.081) | 0.46 |
-| One record per person | 66,931 | 4,462 | 1,150 | −1.587 (0.172) | 0.20 |
-| **Main: both restrictions** | **56,342** | **817** | **523** | **−0.780 (0.082)** | **0.46** |
-| Main, ASEC survey weights | 56,342 | 817 | 523 | −0.799 (0.093) | 0.45 |
-| Main, one-to-one codes only (81 of 108) | 45,117 | 496 | 284 | −0.670 (0.093) | 0.51 |
+| All records | 80,137 | 5,086 | 1,227 | −1.812 (0.160) | 0.16 |
+| Allocated OCCLY dropped | 66,317 | 917 | 561 | −0.865 (0.078) | 0.42 |
+| One record per person | 66,931 | 4,462 | 1,150 | −1.824 (0.160) | 0.16 |
+| **Main: both restrictions** | **56,342** | **817** | **523** | **−0.869 (0.078)** | **0.42** |
+| Main, ASEC survey weights | 56,342 | 817 | 523 | −0.890 (0.091) | 0.41 |
+| Main, one-to-one codes only (81 of 108) | 45,117 | 496 | 284 | −0.743 (0.086) | 0.48 |
 
-The distance effect is significant in every specification. It is about twice as strong in the unfiltered data, which is exactly what allocated moves would produce: an imputed last-year job is more likely to be unrelated to the current job. CHC-weighted distance did not beat equal-weight distance in any seed of any specification.
+The distance effect is significant in every specification. It is about twice as strong in the unfiltered data, which is exactly what allocated moves would produce: an imputed last-year job is more likely to be unrelated to the current job. CHC-weighted distance had a higher mean CV deviance than equal-weight distance in every specification and beat it in only 1 of the 30 seed-by-specification runs.
 
 ### Distance Comparison (main sample)
 
 | Distance | Coef. per SD (SE) | Rate ratio | 5-fold CV deviance | Deviance explained vs fixed effects only |
 |---|---|---|---|---|
-| CHC-weighted Euclidean | −0.780 (0.082) | 0.458 | 4,583.8 | 11.9% |
-| Equal-weight Euclidean | −0.795 (0.082) | 0.451 | 4,576.4 | 12.0% |
-| Angular (1 − cosine) | −0.841 (0.102) | 0.431 | 4,583.6 | 11.6% |
+| CHC-weighted Euclidean | −0.869 (0.078) | 0.419 | 4,521.9 | 13.5% |
+| Equal-weight Euclidean | −0.879 (0.079) | 0.415 | 4,519.9 | 13.5% |
+| Angular (1 − cosine) | −0.939 (0.116) | 0.391 | 4,566.8 | 11.7% |
 
-The three measures are close substitutes. Lower CV deviance means better out-of-sample prediction.
+CHC-weighted and equal-weight distance are close substitutes. Angular distance predicts less well out of sample in every specification. Lower CV deviance means better prediction.
 
 ### Exploratory: Which Gaps Deter Moves?
 
@@ -91,19 +91,19 @@ Replacing the single distance with the squared gap in each dimension group (each
 
 | Group | Dimensions | Framework weight | Penalty (SE) |
 |---|---|---|---|
-| Gc abilities | 6 | 0.8 | −0.762 (0.216) |
-| Other skills | 19 | 1.0 | −0.701 (0.140) |
-| Physical abilities | 9 | 1.2 | −0.195 (0.057) |
-| Physical skills | 3 | 1.1 | −0.187 (0.086) |
-| Gf abilities | 11 | 1.5 | −0.123 (0.177) |
-| Other abilities | 14 | 1.0 | −0.028 (0.106) |
-| Sensory abilities | 12 | 1.1 | +0.025 (0.103) |
-| Gc-like skills | 9 | 0.9 | +0.282 (0.217) |
-| Gf-like skills | 4 | 1.2 | +0.293 (0.278) |
+| Gc abilities | 6 | 0.8 | −0.676 (0.205) |
+| Other skills | 19 | 1.0 | −0.651 (0.141) |
+| Physical abilities | 9 | 1.2 | −0.380 (0.086) |
+| Physical skills | 3 | 1.1 | −0.226 (0.087) |
+| Gf abilities | 11 | 1.5 | −0.158 (0.192) |
+| Sensory abilities | 12 | 1.1 | +0.006 (0.127) |
+| Other abilities | 14 | 1.0 | +0.111 (0.125) |
+| Gc-like skills | 9 | 0.9 | +0.289 (0.205) |
+| Gf-like skills | 4 | 1.2 | +0.304 (0.303) |
 
 The framework gives Gf abilities the largest weight and Gc abilities the smallest. Observed moves point the other way: Gc ability gaps carry the largest penalty, and the Gf ability penalty is not distinguishable from zero. One reading is that the framework's weights describe how hard a gap is to **train**, while CPS moves reflect who is **hired** into a job, where communication and procedural requirements may screen candidates more than reasoning ability. This repository does not test that explanation.
 
-**Age and cognitive tilt (exploratory).** Among movers aged 50–64, the change in CTI from origin to destination averaged +0.017, compared with −0.001 (18–34) and −0.003 (35–49). With year fixed effects, the age-50-plus difference is +0.019 (SE 0.009, p = 0.03). The effect is small and based on 142 older movers, so it is reported for completeness only.
+**Age and cognitive tilt (exploratory).** Among movers aged 50–64, the change in CTI from origin to destination averaged +0.017, compared with −0.001 (18–34) and −0.004 (35–49). With year fixed effects, the age-50-plus difference is +0.019 (SE 0.009, p = 0.03). The effect is small and based on 142 older movers, so it is reported for completeness only.
 
 ---
 
@@ -189,9 +189,9 @@ Across the 11,175 pairs of the 150 occupations, distances range from 2.69 to 28.
 
 | Distance | Share of pairs | Observed moves per 1,000 origin workers (mean across pairs) |
 |---|---|---|
-| Below 10 | 33.2% | 0.73 |
-| 10 to 12 | 15.5% | 0.29 |
-| Above 12 | 51.3% | 0.15 |
+| Below 10 | 33.2% | 0.67 |
+| 10 to 12 | 15.5% | 0.34 |
+| Above 12 | 51.3% | 0.12 |
 
 **Bands describe how often workers actually make these moves, not how long training takes.** No training-time data were used, so the tool does not translate distance into weeks or months. In the tool, distances of 12 and above are grayed out.
 
@@ -210,10 +210,10 @@ These distances are a starting point for a conversation. They do not capture lic
 ## Limitations
 
 ### 1. Closed Set of Occupations
-Only moves among the 150 framework occupations are modeled. Of the 2,177 workers in the clean sample whose last-year job was one of these occupations and who changed occupation, **65% moved to a job outside the set** (`validation_results/closed_set_coverage.csv`). The results describe destination choice within manufacturing-related jobs, not all mobility.
+Only moves among the 150 framework occupations are modeled. Of the 2,358 workers in the clean sample whose last-year job was one of these occupations and who changed occupation, **65% moved to a job outside the set** (`validation_results/closed_set_coverage.csv`). The results describe destination choice within manufacturing-related jobs, not all mobility.
 
 ### 2. Census Code Averaging
-The CPS codes occupations more coarsely than O\*NET. Where several SOC occupations share one Census code, the distance is averaged. Restricting to the 81 one-to-one codes gives a similar result (rate ratio 0.51).
+The CPS codes occupations more coarsely than O\*NET. Where several SOC occupations share one Census code, the distance is averaged. Restricting to the 81 one-to-one codes gives a similar result (rate ratio 0.48).
 
 ### 3. Remaining Measurement Error
 Dropping allocated OCCLY removes the largest source of false moves, but reported occupations still contain coding error, and OCCLY refers to the longest job last year, so short spells are missed. The main estimates use unweighted counts; ASEC weights give nearly the same coefficient.
